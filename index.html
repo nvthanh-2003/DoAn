@@ -16,10 +16,8 @@
         <p class="text-gray-500 mt-2">Quản lý kho sách và các giao dịch mượn/trả.</p>
     </header>
 
-    <!-- Khu vực Thông báo -->
     <p id="message-area" class="text-center text-sm font-medium p-3 rounded-lg hidden mb-6 transition duration-300"></p>
 
-    <!-- Phần Quản lý Giao dịch -->
     <section class="mb-8 p-6 bg-white rounded-xl shadow-lg">
         <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
             <i class="fas fa-right-left text-indigo-500 mr-3"></i> Quản Lý Giao Dịch
@@ -48,7 +46,6 @@
         </form>
     </section>
 
-    <!-- Phần Quản lý Kho Sách -->
     <section class="p-6 bg-white rounded-xl shadow-lg">
         <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center justify-between">
             <span><i class="fas fa-book-open text-indigo-500 mr-3"></i> Kho Sách (<span id="book-count">0</span> cuốn)</span>
@@ -70,7 +67,6 @@
                 </tr>
                 </thead>
                 <tbody id="books-list" class="bg-white divide-y divide-gray-200">
-                <!-- Dữ liệu sách được chèn vào đây -->
                 </tbody>
             </table>
         </div>
@@ -80,7 +76,6 @@
 
 </div>
 
-<!-- Modal Thêm Sách -->
 <div id="add-book-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0">
     <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 transform transition-transform duration-300 scale-95">
         <div class="flex justify-between items-center mb-6">

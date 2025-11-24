@@ -1,12 +1,9 @@
-// --- KHAI BÁO DỮ LIỆU CỤC BỘ ---
 const STORAGE_KEYS = {
     BOOKS: 'simple_books_v2',
     CIRCULATION: 'simple_circulation_v2'
 };
 let books = [];
-let circulation = []; // Mảng chứa hồ sơ mượn: { id, bookId, memberName, borrowDate, status: 'borrowed' | 'returned' }
-
-// --- HÀM TIỆN ÍCH CHUNG ---
+let circulation = [];
 
 const generateId = () => Date.now().toString() + Math.floor(Math.random() * 1000);
 
@@ -44,8 +41,6 @@ window.hideModal = (id) => {
     }
 };
 
-// --- QUẢN LÝ LOCAL STORAGE ---
-
 const loadData = () => {
     try {
         const storedBooks = localStorage.getItem(STORAGE_KEYS.BOOKS);
@@ -65,7 +60,7 @@ const saveData = () => {
         localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(books));
         localStorage.setItem(STORAGE_KEYS.CIRCULATION, JSON.stringify(circulation));
         console.log("Dữ liệu được lưu.");
-        renderBooks(); // Cập nhật UI
+        renderBooks();
     } catch (error) {
         console.error("Lỗi khi lưu dữ liệu:", error);
         showMessage("Lỗi: Không thể lưu dữ liệu (Local Storage đầy?)", true);
@@ -86,7 +81,6 @@ const renderBooks = () => {
     const sortedBooks = [...books].sort((a, b) => a.title.localeCompare(b.title, 'vi'));
 
     sortedBooks.forEach(book => {
-        // Tính toán số lượng sách đang mượn và sẵn có
         const borrowedCount = circulation.filter(c => c.bookId === book.id && c.status === 'borrowed').length;
         const availableCount = book.copies - borrowedCount;
 
@@ -110,8 +104,6 @@ const renderBooks = () => {
     });
 };
 
-// --- QUẢN LÝ SÁCH ---
-
 const addBook = (e) => {
     e.preventDefault();
     const title = document.getElementById('add-book-title').value.trim();
@@ -123,7 +115,6 @@ const addBook = (e) => {
         return;
     }
 
-    // Kiểm tra trùng lặp (ví dụ: cùng tên sách và tác giả)
     if (books.some(b => b.title === title && b.author === author)) {
         showMessage(`Sách "${title}" của ${author} đã tồn tại!`, true);
         return;
@@ -159,8 +150,6 @@ window.deleteBook = (bookId, title) => {
         showMessage(`Đã xóa sách "${title}" khỏi kho.`, true);
     }
 };
-
-// --- QUẢN LÝ LƯU THÔNG (CHO MƯỢN/TRẢ) ---
 
 const handleCirculation = (e) => {
     e.preventDefault();
@@ -213,7 +202,6 @@ const borrowBook = (book, memberName) => {
 };
 
 const returnBook = (book, memberName) => {
-    // Tìm hồ sơ mượn đang hoạt động khớp với Sách và Thành viên
     const circRecord = circulation.find(
         c => c.bookId === book.id && c.memberName.toLowerCase() === memberName.toLowerCase() && c.status === 'borrowed'
     );
@@ -222,7 +210,6 @@ const returnBook = (book, memberName) => {
         throw new Error(`Không tìm thấy hồ sơ sách "${book.title}" đang mượn bởi "${memberName}".`);
     }
 
-    // Cập nhật trạng thái
     circRecord.status = 'returned';
     circRecord.returnDate = new Date().toISOString();
 
@@ -230,7 +217,6 @@ const returnBook = (book, memberName) => {
     showMessage(`Đã trả sách "${book.title}" của "${memberName}" thành công.`);
 };
 
-// --- KHỞI TẠO ---
 document.addEventListener('DOMContentLoaded', () => {
     loadData();
     renderBooks();
