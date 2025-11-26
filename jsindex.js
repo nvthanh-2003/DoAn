@@ -145,7 +145,7 @@ window.deleteBook = (bookId, title) => {
 
     if (confirm(`Bạn có chắc chắn muốn xóa sách "${title}" không? Thao tác này sẽ xóa vĩnh viễn và lịch sử lưu thông liên quan.`)) {
         books = books.filter(book => book.id !== bookId);
-        circulation = circulation.filter(c => c.bookId !== bookId); // Xóa lịch sử lưu thông của sách này
+        circulation = circulation.filter(c => c.bookId !== bookId);
         saveData();
         showMessage(`Đã xóa sách "${title}" khỏi kho.`, true);
     }
